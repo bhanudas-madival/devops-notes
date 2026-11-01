@@ -3612,3 +3612,13 @@ Completed hands-on Linux administration exercises covering file management, log 
 - Practiced permission modes: 755, 644, 770.
 - Understood symbolic permission identifiers: u, g, o, and a.
 
+## Linux Permissions, Umask, SGID & ACL
+
+* Practiced Linux user and group management.
+* Changed file ownership and group ownership using `chown`.
+* Managed numeric and symbolic permissions using `chmod`.
+* Configured SGID on shared directories for automatic group inheritance.
+* Investigated file access issues caused by restrictive umask settings.
+* Compared umask `0022` and `0002` for team collaboration.
+* Verified group-writable files using umask `0002`.
+* Explored ACL-based access control for granting individual users permissions without changing group membership.
