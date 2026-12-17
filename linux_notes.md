@@ -3622,3 +3622,76 @@ Completed hands-on Linux administration exercises covering file management, log 
 * Compared umask `0022` and `0002` for team collaboration.
 * Verified group-writable files using umask `0002`.
 * Explored ACL-based access control for granting individual users permissions without changing group membership.
+
+2026-12-17 — Files, Jobs and Compression Basics
+1. ls -s vs ls -S
+Command	What it does
+ls -s	Shows allocated disk blocks before each file name
+ls -sh	Same, human-readable (4.0K, 8.0K)
+ls -S	Sorts by size, largest first
+ls -lS	Sorts by size and shows exact bytes
+ls -lSr	Sorts by size, smallest first
+
+Lesson: -s (lowercase) shows size, -S (uppercase) sorts by size. A 100-byte file still shows 4 in ls -s because ext4 allocates in 4 KB blocks.
+
+2. Creating directories: mkdir -p and brace expansion
+bash
+mkdir -p project/{logs,scripts,backups}
+touch project/logs/app.log project/scripts/deploy.sh project/backups/backup.tar.gz
+ls -R project
+-p creates missing parent directories and does not fail if the directory exists.
+{logs,scripts,backups} is Bash brace expansion. Bash expands it before mkdir runs.
+touch creates an empty file, or updates the timestamp of an existing one.
+ls -R lists directories recursively.
+
+Lesson: Without -p, mkdir project/logs fails with No such file or directory if project does not exist. Plain mkdir creates only the last level of a path.
+
+3. Combining files with cat
+bash
+cat a.txt b.txt c.txt > combined.txt    # overwrite
+cat a.txt b.txt >> all.txt              # append
+cat -n a.txt b.txt > numbered.txt       # add line numbers
+
+Lesson: Never write to one of the input files, for example cat a.txt b.txt > a.txt. Bash empties a.txt before cat reads it, so its content is lost.
+
+4. cat vs less
+Task	Better tool
+Merge files	cat
+Small file, quick look	cat
+Feed content into a pipe	cat
+Read a long log	less
+Search inside a big file	less (/word, then n)
+5. Job control
+bash
+sleep 500          # press Ctrl+Z to stop it
+jobs               # list jobs
+bg %1              # resume in background
+fg %1              # resume in foreground
+kill %1            # send SIGTERM
+kill -9 %1         # send SIGKILL (last resort)
+kill -CONT %1      # resume a stopped job (same as bg)
+
+Lesson: A stopped job (Ctrl+Z) is paused, not finished. A plain kill may not work on a stopped job until it is resumed, so use kill -9 or fg first.
+
+6. Job ID vs PID
+Feature	Job ID	PID
+Assigned by	Shell	Kernel
+Scope	Current shell only	Whole system
+Example	%1	4521
+Found with	jobs	ps, pgrep, jobs -l
+7. Decompressing files
+File type	Command
+file.gz	gunzip file.gz (add -k to keep the original)
+file.tar.gz	tar -xzf file.tar.gz
+file.zip	unzip file.zip
+bash
+tar -tzf file.tar.gz                 # list contents without extracting
+tar -xzf file.tar.gz -C /target/dir  # extract into a directory
+zcat file.gz                         # print compressed file content
+zgrep error file.gz                  # search inside a .gz file
+8. Terminal Pomodoro timer
+bash
+sleep 1500 && printf '\aPomodoro done! Take a 5 minute break.\n'
+Commands Covered
+
+ls · mkdir -p · touch · cat · less · jobs · fg · bg · kill · gunzip · gzip · tar · zcat · zgrep · sleep
