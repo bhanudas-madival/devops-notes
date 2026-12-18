@@ -3695,3 +3695,25 @@ sleep 1500 && printf '\aPomodoro done! Take a 5 minute break.\n'
 Commands Covered
 
 ls · mkdir -p · touch · cat · less · jobs · fg · bg · kill · gunzip · gzip · tar · zcat · zgrep · sleep
+## 2026-12-18 — Linux Practical Review
+
+- L15: Remote Administration Workflow
+  - SSH connection to AWS EC2.
+  - Upload and download files and directories using SCP.
+  - Bidirectional directory synchronization using rsync.
+  - Understood rsync archive mode, SSH authentication, trailing slash and incremental transfers.
+
+- L16: Server Discovery
+  - Reviewed network interfaces and IP addresses.
+  - Reviewed TCP and UDP listening ports and associated processes.
+  - Practiced understanding ss command flags and socket states.
+
+- L58: Large File Investigation
+  - Identified large files using find.
+  - Compared touch, truncate and fallocate.
+  - Understood sparse files, logical size and allocated disk space.
+  - Reviewed bits, bytes, filesystem blocks, KB and KiB.
+
+- Additional Concepts
+  - Archiving vs compression.
+  - File metadata preservation using tar.
